@@ -59,3 +59,15 @@
     );
   }
 })();
+
+// Home cover: pause / play the background motion
+(function () {
+  const cover = document.querySelector('[data-cover]');
+  const btn = document.querySelector('[data-motion-toggle]');
+  if (!cover || !btn) return;
+  btn.addEventListener('click', () => {
+    const paused = cover.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Play background motion' : 'Pause background motion');
+  });
+})();

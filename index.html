@@ -10,12 +10,12 @@
   <meta property="og:title" content="Advisor Transition Consulting for Wealth Advisors | GRN Shoreline">
   <meta property="og:description" content="Confidential guidance for established wealth advisors and teams deciding whether to stay, prepare or move. Led by Matt Curran, 25+ years in wealth management.">
   <meta property="og:url" content="https://grn-shoreline.com/">
-  <meta property="og:image" content="https://grn-shoreline.com/assets/hero-bg.jpg">
+  <meta property="og:image" content="https://grn-shoreline.com/assets/og-cover.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" href="./assets/grn-logo.png">
@@ -29,7 +29,7 @@
       "name": "GRN Shoreline",
       "url": "https://grn-shoreline.com/",
       "logo": "https://grn-shoreline.com/assets/grn-logo.png",
-      "image": "https://grn-shoreline.com/assets/hero-bg.jpg",
+      "image": "https://grn-shoreline.com/assets/og-cover.png",
       "description": "GRN Shoreline is an advisory and consulting firm for wealth management professionals. It helps established advisors and teams decide whether to stay at their firm, prepare, or move, and helps firms find advisors who fit.",
       "telephone": "+1-203-293-2711",
       "address": {
@@ -101,9 +101,32 @@
 
 <main id="main">
     <!-- HERO -->
-    <section class="hero">
-      <img class="hero-bg" src="./assets/hero-bg.jpg" alt="Looking up at glass office towers, symbolizing the wealth management industry advisors navigate" width="1920" height="923" fetchpriority="high">
-      <div class="hero-overlay"></div>
+    <section class="hero" data-cover>
+      <div class="hero-cover" aria-hidden="true">
+        <svg class="hero-contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <g class="swell"><g class="drift">
+            <path d="M0 70Q200 56 400 70T800 70T1200 70T1600 70T2000 70T2400 70T2800 70T3200 70T3600 70T4000 70" stroke-opacity="0.3"/>
+            <path d="M-400 150Q0 128 400 150T1200 150T2000 150T2800 150T3600 150T4400 150T5200 150" stroke-opacity="0.22"/>
+            <path d="M-400 230Q-200 218 0 230T400 230T800 230T1200 230T1600 230T2000 230T2400 230T2800 230T3200 230T3600 230T4000 230" stroke-opacity="0.18"/>
+            <path d="M-160 320Q240 294 640 320T1440 320T2240 320T3040 320T3840 320T4640 320T5440 320" stroke-opacity="0.26"/>
+            <path d="M-560 410Q-360 394 -160 410T240 410T640 410T1040 410T1440 410T1840 410T2240 410T2640 410T3040 410T3440 410T3840 410T4240 410" stroke-opacity="0.16"/>
+            <path d="M-640 500Q-240 476 160 500T960 500T1760 500T2560 500T3360 500T4160 500T4960 500" stroke-opacity="0.22"/>
+            <path d="M-120 590Q80 576 280 590T680 590T1080 590T1480 590T1880 590T2280 590T2680 590T3080 590T3480 590T3880 590T4280 590" stroke-opacity="0.18"/>
+            <path d="M-960 680Q-560 660 -160 680T640 680T1440 680T2240 680T3040 680T3840 680T4640 680T5440 680" stroke-opacity="0.24"/>
+          </g></g>
+        </svg>
+        <svg class="hero-waves" viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path class="wave wave--1" d="M0 46Q180 30 360 46T720 46T1080 46T1440 46T1800 46T2160 46T2520 46T2880 46T3240 46T3600 46V161H0Z"/>
+          <path class="wave wave--2" d="M-144 74Q-24 60 96 74T336 74T576 74T816 74T1056 74T1296 74T1536 74T1776 74T2016 74T2256 74T2496 74T2736 74T2976 74T3216 74T3456 74V161H-144Z"/>
+          <path class="wave wave--3" d="M-396 102Q-216 90 -36 102T324 102T684 102T1044 102T1404 102T1764 102T2124 102T2484 102T2844 102T3204 102T3564 102T3924 102V161H-396Z"/>
+          <path class="wave wave--4" d="M-72 130Q18 121 108 130T288 130T468 130T648 130T828 130T1008 130T1188 130T1368 130T1548 130T1728 130T1908 130T2088 130T2268 130T2448 130T2628 130T2808 130T2988 130T3168 130T3348 130V161H-72Z"/>
+        </svg>
+      </div>
+
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background motion">
+        <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+      </button>
       <div class="wrap hero-content">
         <p class="kicker kicker--on-dark"><span>Coaching</span><span>Advisory</span><span>Recruiting</span><span>Business Models</span><span>Thought Partner</span></p>
         <h1>Advisor Transition Architecture™</h1>
