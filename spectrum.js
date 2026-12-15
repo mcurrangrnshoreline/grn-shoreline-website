@@ -155,7 +155,7 @@
   }
 
   function svgWide(r) {
-    var W = 1200, H = 640, x0 = 48, gap = 8, cw = (W - 2 * x0 - 5 * gap) / 6, cy = 236, ch = 124;
+    var W = 1200, H = 700, x0 = 48, gap = 8, cw = (W - 2 * x0 - 5 * gap) / 6, cy = 236, ch = 124;
     function cx(v) { return x0 + cw / 2 + (v - 1) * (cw + gap); }
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
       esc('Your Ownership Spectrum. Your answers point to ' + r.fit.name.join(' ') + (r.today ? '. You work today at: ' + r.today.name.join(' ') : '') + '. For illustration and discussion only.') + '">';
@@ -187,7 +187,7 @@
       s += '<path d="M' + (tx - 10) + ' ' + (ty + 16) + ' L' + (tx + 10) + ' ' + (ty + 16) + ' L' + tx + ' ' + ty + ' Z" fill="#FFFFFF" stroke="#154D58" stroke-width="2"/>';
       s += t(tx, ty + 36, 'Where you work today', 'font-family="' + SANS + '" font-size="14" font-weight="700" fill="#154D58" text-anchor="middle"');
     }
-    var ry = 488, c = r.fit;
+    var ry = 524, c = r.fit;
     s += '<line x1="' + x0 + '" y1="' + (ry - 30) + '" x2="' + (W - x0) + '" y2="' + (ry - 30) + '" stroke="#DEE7E5" stroke-width="1.5"/>';
     s += t(x0, ry, 'YOUR ANSWERS POINT TO', 'font-family="' + SANS + '" font-size="13" font-weight="700" letter-spacing="2" fill="#154D58"');
     s += t(x0, ry + 36, c.name.join(' '), 'font-family="' + SERIF + '" font-size="32" fill="#134F5C"');
