@@ -109,9 +109,22 @@
       ] }
   ];
 
-  var TODAY = { id: 'today', text: 'Where do you work today?',
-    opts: COLS.map(function (c, i) { return [c.name.join(' '), i + 1]; })
-      .concat([['Somewhere else', 0]]) };
+  // Where they work today. Supported independence is a destination, not a current-firm option:
+  // at an independent broker-dealer or an RIA, ownership varies, so a follow-up asks their role.
+  var TODAY = { id: 'today', text: 'What kind of firm do you work at today?', opts: [
+    ['Private bank', 1], ['National wirehouse', 2], ['Regional firm', 3],
+    ['Independent broker-dealer', 4, 'ibd'], ['Registered investment adviser (RIA)', 6, 'ria'], ['Somewhere else', 0]
+  ] };
+  var ROLE = { id: 'role', text: 'And your role at that firm?', opts: [
+    ['I own the business, or I am a founding partner.', 'owner'],
+    ['I am a partner with a stake in it.', 'partner'],
+    ['I am an employee, with no ownership stake.', 'employee']
+  ] };
+  // Where each firm and role sits on the spectrum (1 = private bank, 6 = standalone RIA).
+  var ROLE_POS = {
+    ibd: { owner: [4, 'owner of a practice at an independent broker-dealer'], partner: [3.7, 'partner at an independent broker-dealer practice'], employee: [3, 'employee at an independent broker-dealer firm'] },
+    ria: { owner: [6, 'owner of an RIA'], partner: [5.5, 'partner with a stake in an RIA'], employee: [3, 'employee of an RIA'] }
+  };
 
   var form = document.getElementById('os-form');
   var out = document.getElementById('os-result');
@@ -142,7 +155,10 @@
 
   var all = [TODAY].concat(QS);
   var html = '';
-  all.forEach(function (q, i) { html += fieldset(q, i + 1, all.length); });
+  all.forEach(function (q, i) {
+    html += fieldset(q, i + 1, all.length);
+    if (q === TODAY) html += fieldset(ROLE, '1b', all.length).replace('<fieldset class="tool-q"', '<fieldset class="tool-q tool-q--follow" hidden');
+  });
   html += '<p class="tool-error" id="os-error" role="alert" hidden></p>';
   html += '<div class="tool-actions"><button type="submit" class="btn btn--primary">Show my spectrum</button></div>';
   form.innerHTML = html;
@@ -158,7 +174,7 @@
     var W = 1200, H = 700, x0 = 48, gap = 8, cw = (W - 2 * x0 - 5 * gap) / 6, cy = 236, ch = 124;
     function cx(v) { return x0 + cw / 2 + (v - 1) * (cw + gap); }
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-      esc('Your Ownership Spectrum. Your answers point to ' + r.fit.name.join(' ') + (r.today ? '. You work today at: ' + r.today.name.join(' ') : '') + '. For illustration and discussion only.') + '">';
+      esc('Your Ownership Spectrum. Your answers point to ' + r.fit.name.join(' ') + (r.today ? '. Today you are: ' + r.todayLabel : '') + '. For illustration and discussion only.') + '">';
     s += '<rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/><rect width="' + W + '" height="10" fill="#73A69F"/>';
     s += t(x0, 54, 'GRN SHORELINE', 'font-family="' + SANS + '" font-size="14" font-weight="700" letter-spacing="4" fill="#154D58"');
     s += t(x0, 102, 'Your Ownership Spectrum', 'font-family="' + SERIF + '" font-size="40" fill="#134F5C"');
@@ -183,9 +199,9 @@
     s += t(x0, ay + 22, 'More support from the firm', 'font-family="' + SANS + '" font-size="13" fill="#253237"');
     s += t(W - x0, ay + 22, 'More control, and more responsibility', 'font-family="' + SANS + '" font-size="13" fill="#253237" text-anchor="end"');
     if (r.todayIdx >= 0) {
-      var tx = cx(r.todayIdx + 1), ty = ay + 36;
+      var tx = cx(r.todayPos), ty = ay + 36;
       s += '<path d="M' + (tx - 10) + ' ' + (ty + 16) + ' L' + (tx + 10) + ' ' + (ty + 16) + ' L' + tx + ' ' + ty + ' Z" fill="#FFFFFF" stroke="#154D58" stroke-width="2"/>';
-      s += t(tx, ty + 36, 'Where you work today', 'font-family="' + SANS + '" font-size="14" font-weight="700" fill="#154D58" text-anchor="middle"');
+      s += t(tx, ty + 36, 'Where you are today', 'font-family="' + SANS + '" font-size="14" font-weight="700" fill="#154D58" text-anchor="middle"');
     }
     var ry = 524, c = r.fit;
     s += '<line x1="' + x0 + '" y1="' + (ry - 30) + '" x2="' + (W - x0) + '" y2="' + (ry - 30) + '" stroke="#DEE7E5" stroke-width="1.5"/>';
@@ -216,7 +232,7 @@
     var bottom = top + 6 * rh + 5 * gap;
     var H = bottom + 420;
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-      esc('Your Ownership Spectrum. Your answers point to ' + r.fit.name.join(' ') + (r.today ? '. You work today at: ' + r.today.name.join(' ') : '') + '. For illustration and discussion only.') + '">';
+      esc('Your Ownership Spectrum. Your answers point to ' + r.fit.name.join(' ') + (r.today ? '. Today you are: ' + r.todayLabel : '') + '. For illustration and discussion only.') + '">';
     s += '<rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/><rect width="' + W + '" height="10" fill="#73A69F"/>';
     s += t(x0, 56, 'GRN SHORELINE', 'font-family="' + SANS + '" font-size="16" font-weight="700" letter-spacing="4" fill="#154D58"');
     s += t(x0, 106, 'Your Ownership Spectrum', 'font-family="' + SERIF + '" font-size="40" fill="#134F5C"');
@@ -257,20 +273,41 @@
 
   var last = null;
 
+  function roleNeeded() {
+    var el = form.querySelector('input[name="today"]:checked');
+    return el ? (TODAY.opts[+el.value][2] || null) : null;
+  }
+
+  function syncRole() {
+    var fs = form.querySelector('[data-q="role"]');
+    var need = roleNeeded();
+    fs.hidden = !need;
+    if (!need) { fs.classList.remove('tool-q--missing'); fs.querySelectorAll('input').forEach(function (i) { i.checked = false; }); }
+  }
+
   function score() {
     var missing = [], picks = {};
     all.forEach(function (q, i) {
       var el = form.querySelector('input[name="' + q.id + '"]:checked');
       var fs = form.querySelector('[data-q="' + q.id + '"]');
-      if (!el) { missing.push(i + 1); fs.classList.add('tool-q--missing'); }
+      if (!el) { missing.push(String(i + 1)); fs.classList.add('tool-q--missing'); }
       else { fs.classList.remove('tool-q--missing'); picks[q.id] = q.opts[+el.value]; }
     });
+    var firm = roleNeeded(), roleFs = form.querySelector('[data-q="role"]');
+    if (firm) {
+      var rel = form.querySelector('input[name="role"]:checked');
+      if (!rel) { missing.unshift('1b'); roleFs.classList.add('tool-q--missing'); }
+      else { roleFs.classList.remove('tool-q--missing'); picks.role = ROLE.opts[+rel.value]; }
+    }
     if (missing.length) return { missing: missing };
     var vals = QS.map(function (q) { return { q: q, text: picks[q.id][0], v: picks[q.id][1] }; });
     var avg = vals.reduce(function (a, b) { return a + b.v; }, 0) / vals.length;
     var fitIdx = Math.min(5, Math.max(0, Math.round(avg) - 1));
-    var todayIdx = picks.today[1] - 1;
-    return { score: avg, fitIdx: fitIdx, fit: COLS[fitIdx], todayIdx: todayIdx, today: todayIdx >= 0 ? COLS[todayIdx] : null, vals: vals };
+    var todayPos = picks.today[1], todayLabel = picks.today[0];
+    if (firm) { var rp = ROLE_POS[firm][picks.role[1]]; todayPos = rp[0]; todayLabel = rp[1]; }
+    var todayIdx = todayPos ? Math.min(5, Math.max(0, Math.round(todayPos) - 1)) : -1;
+    return { score: avg, fitIdx: fitIdx, fit: COLS[fitIdx], todayPos: todayPos, todayIdx: todayIdx, todayLabel: todayLabel,
+      today: todayIdx >= 0 ? COLS[todayIdx] : null, vals: vals };
   }
 
   function stepWord(n) { return n === 1 ? 'one step' : (['', 'one', 'two', 'three', 'four', 'five'][n] + ' steps'); }
@@ -280,10 +317,10 @@
     var c = r.fit, name = c.name.join(' ');
     var h = '<h2 id="os-heading" tabindex="-1">Your answers point to ' + esc(name) + '.</h2>';
     if (r.today) {
-      var d = r.fitIdx - r.todayIdx;
-      if (d === 0) h += '<p>That is where you work today. Your answers fit your seat, which is worth knowing. Staying put is always an option, and sometimes the best one.</p>';
-      else if (d > 0) h += '<p>That is ' + stepWord(d) + ' toward ownership from where you work today (' + esc(r.today.name.join(' ')) + '). A gap like that is worth understanding before you look at any deal.</p>';
-      else h += '<p>That is ' + stepWord(-d) + ' toward more support than where you work today (' + esc(r.today.name.join(' ')) + '). More ownership is not always the better answer.</p>';
+      var d = r.fitIdx - r.todayIdx, here = esc(r.todayLabel);
+      if (d === 0) h += '<p>That matches where you sit today (' + here + '). Your answers fit your seat, which is worth knowing. Staying put is always an option, and sometimes the best one.</p>';
+      else if (d > 0) h += '<p>That is ' + stepWord(d) + ' toward ownership from where you sit today (' + here + '). A gap like that is worth understanding before you look at any deal.</p>';
+      else h += '<p>That is ' + stepWord(-d) + ' toward more support than where you sit today (' + here + '). More ownership is not always the better answer.</p>';
     }
     h += '<figure class="tool-figure" id="os-figure">' + (narrow ? svgTall(r) : svgWide(r)) + '</figure>';
     h += '<p class="tool-note"><strong>For illustration and discussion only.</strong> This is a starting point for a conversation, not advice and not a recommendation of any firm.</p>';
@@ -315,12 +352,13 @@
       window.GRNTools.saveSvg(document.querySelector('#os-figure svg'), 'my-ownership-spectrum.png');
     });
     document.getElementById('os-reset').addEventListener('click', function () {
-      form.reset(); out.hidden = true; out.innerHTML = ''; last = null;
+      form.reset(); syncRole(); out.hidden = true; out.innerHTML = ''; last = null;
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
   form.addEventListener('change', function (e) {
+    if (e.target.name === 'today') syncRole();
     var fs = e.target.closest && e.target.closest('.tool-q--missing');
     if (fs) fs.classList.remove('tool-q--missing');
   });
