@@ -145,7 +145,7 @@
   }
 
   function fieldset(q, n, total) {
-    var h = '<fieldset class="tool-q" data-q="' + q.id + '"><legend><span class="tool-q-num">Question ' + n + ' of ' + total + '</span>' + esc(q.text) + '</legend>';
+    var h = '<fieldset class="tool-q" data-q="' + q.id + '"><legend><span class="tool-q-num">' + (n === '1b' ? 'Question 1, continued' : 'Question ' + n + ' of ' + total) + '</span>' + esc(q.text) + '</legend>';
     q.opts.forEach(function (o, i) {
       var id = 'os-' + q.id + '-' + i;
       h += '<label class="tool-option" for="' + id + '"><input type="radio" id="' + id + '" name="' + q.id + '" value="' + i + '"><span>' + esc(o[0]) + '</span></label>';
