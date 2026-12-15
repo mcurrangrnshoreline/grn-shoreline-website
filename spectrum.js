@@ -276,7 +276,7 @@
   function stepWord(n) { return n === 1 ? 'one step' : (['', 'one', 'two', 'three', 'four', 'five'][n] + ' steps'); }
 
   function render(r) {
-    var narrow = out.clientWidth < 700;
+    var narrow = (out.clientWidth || form.clientWidth) < 700;
     var c = r.fit, name = c.name.join(' ');
     var h = '<h2 id="os-heading" tabindex="-1">Your answers point to ' + esc(name) + '.</h2>';
     if (r.today) {
@@ -292,8 +292,8 @@
     var toSupport = sorted.slice().reverse().filter(function (x) { return x.v <= 2.5; }).slice(0, 2);
     h += '<h3>Why your marker sits here</h3><ul>';
     h += '<li>Your 8 answers average ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
-    if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text) + '"'; }).join('; and ') + '.</li>';
-    if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text) + '"'; }).join('; and ') + '.</li>';
+    if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text.replace(/\.$/, '')) + '"'; }).join('; and ') + '.</li>';
+    if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text.replace(/\.$/, '')) + '"'; }).join('; and ') + '.</li>';
     var spread = sorted[0].v - sorted[sorted.length - 1].v;
     if (spread >= 4) h += '<li>Your answers range widely, from "' + esc(sorted[sorted.length - 1].text) + '" to "' + esc(sorted[0].text) + '". That usually means a trade-off to think through, not a wrong answer.</li>';
     h += '</ul>';
@@ -319,6 +319,11 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  form.addEventListener('change', function (e) {
+    var fs = e.target.closest && e.target.closest('.tool-q--missing');
+    if (fs) fs.classList.remove('tool-q--missing');
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
