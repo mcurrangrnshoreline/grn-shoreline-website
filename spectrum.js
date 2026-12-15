@@ -110,7 +110,7 @@
       text: 'When you think about retiring or selling, who should decide how and when?',
       opts: [
         ["My firm's program works for me.", 2],
-        ["I'd like options, with the firm's help.", 3.5],
+        ["I'd like options, with my firm's help.", 3.5],
         ['I decide, and I want buyers competing.', 5.5]
       ] }
   ];
