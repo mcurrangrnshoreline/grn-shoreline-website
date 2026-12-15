@@ -93,6 +93,12 @@
         ['Partly the firm, partly my own network.', 3],
         ['Almost entirely my own network and referrals.', 5]
       ] },
+    { id: 'leads', topic: 'lead generation',
+      text: 'Going forward, do you want business development or lead generation support for your practice?',
+      opts: [
+        ['Yes, I want help bringing in new clients.', 3],
+        ['No, my own network and referrals are enough.', 5]
+      ] },
     { id: 'platform', topic: 'platform and client experience',
       text: 'How much control do you want over the investment platform, technology and client experience?',
       opts: [
@@ -340,7 +346,7 @@
     var toControl = sorted.filter(function (x) { return x.v >= 4.5; }).slice(0, 2);
     var toSupport = sorted.slice().reverse().filter(function (x) { return x.v <= 2.5; }).slice(0, 2);
     h += '<h3>Why your marker sits here</h3><ul>';
-    h += '<li>Your 8 answers average ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
+    h += '<li>Your ' + r.vals.length + ' answers average ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
     if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
     if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
     var spread = sorted[0].v - sorted[sorted.length - 1].v;
