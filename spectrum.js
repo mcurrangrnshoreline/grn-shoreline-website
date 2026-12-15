@@ -361,6 +361,7 @@
     h += '<div class="tool-actions">' +
       '<a class="btn btn--primary" href="https://calendly.com/grnshoreline" target="_blank" rel="noopener noreferrer">Talk it through with Matt</a>' +
       '<button type="button" class="btn btn--secondary" id="os-save">Save my spectrum as an image</button>' +
+      '<a class="btn btn--ghost" href="./wirehouse-vs-independence.html">Run your own numbers next</a>' +
       '<button type="button" class="btn btn--ghost" id="os-reset">Start over</button></div>';
     out.innerHTML = h;
     out.hidden = false;
