@@ -1657,3 +1657,17 @@ h3.card-title,
     content: url('./assets/grn-logo-light.png');
   }
 }
+
+/* FAQ page: numbered process steps */
+.faq-steps {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin: var(--space-4) 0;
+}
+.faq-steps li {
+  margin-bottom: var(--space-3);
+}
+.faq-steps li::marker {
+  color: var(--color-primary, currentColor);
+  font-weight: 600;
+}
