@@ -20,6 +20,11 @@
     if (a >= 1e3) return sign + '$' + Math.round(a / 1e3) + 'K';
     return sign + '$' + Math.round(a);
   }
+  function money2(v) {
+    var a = Math.abs(v);
+    if (a >= 1e6) return (v < 0 ? '-' : '') + '$' + (a / 1e6).toFixed(2).replace(/0$/, '').replace(/\.0$/, '') + 'M';
+    return money(v);
+  }
   function pct(v) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '%'; }
 
   function read() {
@@ -121,7 +126,7 @@
     var fy = py + 196;
     var be = c.breakeven !== null && c.breakeven > 0 && c.breakeven <= 100 ? ' Cash evens out at a ' + pct(Math.round(c.breakeven * 10) / 10) + ' payout.' : '';
     s += t(x0, fy, 'Before taxes. Checks fixed on day-one revenue.' + be, 'font-family="' + SANS + '" font-size="15" fill="#253237"');
-    s += t(x0, fy + 24, 'Business value on year-' + c.N + ' revenue of ' + money(c.lastRev) + '. Your inputs, not any firm’s terms.', 'font-family="' + SANS + '" font-size="15" fill="#253237"');
+    s += t(x0, fy + 24, 'Business value on year-' + c.N + ' revenue of ' + money2(c.lastRev) + '. Your inputs, not any firm’s terms.', 'font-family="' + SANS + '" font-size="15" fill="#253237"');
     s += '<rect y="' + (H - 64) + '" width="' + W + '" height="64" fill="#134F5C"/>';
     s += t(x0, H - 24, 'Matthew Curran', 'font-family="' + SERIF + '" font-size="24" fill="#FFFFFF"');
     s += t(W - x0, H - 25, 'For illustration and discussion only. Not an offer.', 'font-family="' + SANS + '" font-size="15" fill="#DEE7E5" text-anchor="end"');
@@ -164,8 +169,9 @@
     var h = '';
     if (r.bad.length) h += '<p class="tool-error" role="alert">Check ' + r.bad.join(', ') + '. Until then the chart uses the starting value for ' + (r.bad.length > 1 ? 'those fields' : 'that field') + '.</p>';
     var diff = c.si - c.wh;
-    h += '<h2>Over ' + c.N + ' years, supported independence pays ' + money(c.si) + ' in cash against ' + money(c.wh) + ' at the wirehouse, ' +
-      (Math.abs(diff) < c.wh * 0.02 ? 'about even' : (diff > 0 ? money(diff) + ' more' : money(-diff) + ' less')) + '. Then add the business you own: ' + money(c.bizLo) + (c.bizHi > c.bizLo ? ' to ' + money(c.bizHi) : '') + '.</h2>';
+    var cashLine = Math.abs(diff) < c.wh * 0.02 ? 'the cash is about even: ' + money(c.si) + ' in independence against ' + money(c.wh) + ' at the wirehouse'
+      : (diff > 0 ? 'independence pays ' + money(diff) + ' more in cash' : 'the wirehouse pays ' + money(-diff) + ' more in cash');
+    h += '<h2>Over ' + c.N + ' years, ' + cashLine + '. The business you own adds ' + money(c.bizLo) + (c.bizHi > c.bizLo ? ' to ' + money(c.bizHi) : '') + '.</h2>';
     h += '<figure class="tool-figure" id="cmp-figure">' + barsSvg(v, c) + '</figure>';
     h += '<p class="tool-note"><strong>For illustration and discussion only.</strong> Simplified, pre-tax math on the numbers you entered. Not an offer, not a quote of any firm’s terms, and not advice.</p>';
     h += '<h3>When does the cash catch up?</h3>';
@@ -177,7 +183,7 @@
     h += '<h3>What sits behind these numbers</h3><ul>';
     if (c.breakeven !== null && c.breakeven > 0 && c.breakeven <= 100) h += '<li>Cash from the two paths evens out at a <strong>' + pct(Math.round(c.breakeven * 10) / 10) + ' payout</strong> in independence' + (v.siExp > 0 ? ' (before your ' + pct(v.siExp) + ' of expenses)' : '') + '. Supported-independence payouts commonly run from 65% to 90%, depending on how much support you choose.</li>';
     h += '<li>The wirehouse check is usually a forgivable loan paid over 8 to 12 years. Leave early and you may owe part of it back. Back-end bonuses tied to growth targets are not included here.</li>';
-    h += '<li>Your revenue grows ' + pct(v.growth) + ' a year, from ' + money(v.rev) + ' to ' + money(c.lastRev) + ' in year ' + c.N + ', and every client follows you in both paths. In real moves, some clients do not.</li>';
+    h += '<li>Your revenue grows ' + pct(v.growth) + ' a year, from ' + money(v.rev) + ' to ' + money2(c.lastRev) + ' in year ' + c.N + ', and every client follows you in both paths. In real moves, some clients do not.</li>';
     h += '<li>In independence you own the business. Its value here is ' + v.multLo + 'x to ' + v.multHi + 'x your year-' + c.N + ' revenue, a common range for advisory practices, not a promise of what a buyer would pay.</li>';
     h += '<li>Ownership is more than a number. It is who decides how your clients are served, who you hire and when and how you leave.</li></ul>';
     h += '<p>The check is real money, and for some advisors the wirehouse is the right answer. The point is to see both offers with your own numbers before anyone shows you theirs.</p>';
