@@ -106,11 +106,11 @@
         ['I want a say.', 3.5],
         ['I want full control.', 6]
       ] },
-    { id: 'exit', topic: 'retiring or selling',
-      text: 'When you think about retiring or selling, who should decide how and when?',
+    { id: 'exit', topic: 'retiring, succession or selling',
+      text: 'When you think about retiring, succession planning or selling, who should decide how and when?',
       opts: [
         ["My firm's program works for me.", 2],
-        ["I'd like options, with my firm's help.", 3.5],
+        ["I'd like options, with my firm's help, in finding the right advisor.", 3.5],
         ['I decide, and I want buyers competing.', 5.5]
       ] }
   ];
