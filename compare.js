@@ -67,6 +67,7 @@
   }
 
   function headline(c) {
+    if (c.si > c.wh * 1.02) return ['The payout beats the check.', 'And you own the business.'];
     if (c.si >= c.wh * 0.98) return ['The check evens out.', 'The ownership does not.'];
     if (c.si + c.bizLo >= c.wh) return ['The check wins on cash.', 'Ownership closes the gap.'];
     if (c.si + c.bizHi >= c.wh) return ['The check wins on cash.', 'Ownership may close the gap.'];
