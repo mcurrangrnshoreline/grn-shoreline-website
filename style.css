@@ -1724,6 +1724,7 @@ h3.card-title,
   border-color: var(--color-primary);
   background: var(--color-surface);
 }
+.tool-q-hint { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .tool-q[hidden] { display: none; }
 .tool-q--missing { border-color: #b3261e; }
 .tool-error { color: #b3261e; font-weight: 600; margin: var(--space-3) 0; }

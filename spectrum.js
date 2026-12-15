@@ -77,12 +77,13 @@
         ['Most of the equity, with a partner behind me.', 5],
         ['All of it, including the risk.', 6]
       ] },
-    { id: 'money', topic: 'how you want to be paid',
-      text: 'Which kind of money appeals to you more?',
+    { id: 'money', topic: 'how you want to be paid', multi: true,
+      text: 'Which kinds of money appeal to you?',
       opts: [
-        ['A big check now and a steady paycheck.', 1.8],
+        ['Salary and bonus.', 1],
+        ['A big check up front and a steady revenue payout.', 1.8],
         ['Some of each.', 3.5],
-        ['A higher payout every year, even with a smaller check.', 5],
+        ['A higher revenue payout every year, even with a smaller upfront check.', 5],
         ['Building enterprise value I can sell someday.', 6]
       ] },
     { id: 'clients', topic: 'where clients come from',
@@ -146,9 +147,10 @@
 
   function fieldset(q, n, total) {
     var h = '<fieldset class="tool-q" data-q="' + q.id + '"><legend><span class="tool-q-num">' + (n === '1b' ? 'Question 1, continued' : 'Question ' + n + ' of ' + total) + '</span>' + esc(q.text) + '</legend>';
+    if (q.multi) h += '<p class="tool-q-hint">Select all that apply.</p>';
     q.opts.forEach(function (o, i) {
       var id = 'os-' + q.id + '-' + i;
-      h += '<label class="tool-option" for="' + id + '"><input type="radio" id="' + id + '" name="' + q.id + '" value="' + i + '"><span>' + esc(o[0]) + '</span></label>';
+      h += '<label class="tool-option" for="' + id + '"><input type="' + (q.multi ? 'checkbox' : 'radio') + '" id="' + id + '" name="' + q.id + '" value="' + i + '"><span>' + esc(o[0]) + '</span></label>';
     });
     return h + '</fieldset>';
   }
@@ -288,10 +290,15 @@
   function score() {
     var missing = [], picks = {};
     all.forEach(function (q, i) {
-      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      var els = form.querySelectorAll('input[name="' + q.id + '"]:checked');
       var fs = form.querySelector('[data-q="' + q.id + '"]');
-      if (!el) { missing.push(String(i + 1)); fs.classList.add('tool-q--missing'); }
-      else { fs.classList.remove('tool-q--missing'); picks[q.id] = q.opts[+el.value]; }
+      if (!els.length) { missing.push(String(i + 1)); fs.classList.add('tool-q--missing'); }
+      else {
+        fs.classList.remove('tool-q--missing');
+        var chosen = Array.prototype.map.call(els, function (el) { return q.opts[+el.value]; });
+        picks[q.id] = chosen.length === 1 ? chosen[0] :
+          [chosen.map(function (o) { return o[0]; }), chosen.reduce(function (a, o) { return a + o[1]; }, 0) / chosen.length];
+      }
     });
     var firm = roleNeeded(), roleFs = form.querySelector('[data-q="role"]');
     if (firm) {
@@ -300,7 +307,7 @@
       else { roleFs.classList.remove('tool-q--missing'); picks.role = ROLE.opts[+rel.value]; }
     }
     if (missing.length) return { missing: missing };
-    var vals = QS.map(function (q) { return { q: q, text: picks[q.id][0], v: picks[q.id][1] }; });
+    var vals = QS.map(function (q) { return { q: q, said: said(picks[q.id][0]), v: picks[q.id][1] }; });
     var avg = vals.reduce(function (a, b) { return a + b.v; }, 0) / vals.length;
     var fitIdx = Math.min(5, Math.max(0, Math.round(avg) - 1));
     var todayPos = picks.today[1], todayLabel = picks.today[0];
@@ -308,6 +315,11 @@
     var todayIdx = todayPos ? Math.min(5, Math.max(0, Math.round(todayPos) - 1)) : -1;
     return { score: avg, fitIdx: fitIdx, fit: COLS[fitIdx], todayPos: todayPos, todayIdx: todayIdx, todayLabel: todayLabel,
       today: todayIdx >= 0 ? COLS[todayIdx] : null, vals: vals };
+  }
+
+  function said(text) {
+    var list = [].concat(text).map(function (x) { return '"' + esc(String(x).replace(/\.$/, '')) + '"'; });
+    return list.length < 2 ? list[0] : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
   }
 
   function stepWord(n) { return n === 1 ? 'one step' : (['', 'one', 'two', 'three', 'four', 'five'][n] + ' steps'); }
@@ -329,10 +341,10 @@
     var toSupport = sorted.slice().reverse().filter(function (x) { return x.v <= 2.5; }).slice(0, 2);
     h += '<h3>Why your marker sits here</h3><ul>';
     h += '<li>Your 8 answers average ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
-    if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text.replace(/\.$/, '')) + '"'; }).join('; and ') + '.</li>';
-    if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose "' + esc(x.text.replace(/\.$/, '')) + '"'; }).join('; and ') + '.</li>';
+    if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
+    if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
     var spread = sorted[0].v - sorted[sorted.length - 1].v;
-    if (spread >= 4) h += '<li>Your answers range widely, from "' + esc(sorted[sorted.length - 1].text) + '" to "' + esc(sorted[0].text) + '". That usually means a trade-off to think through, not a wrong answer.</li>';
+    if (spread >= 4) h += '<li>Your answers range widely, from ' + sorted[sorted.length - 1].said + ' to ' + sorted[0].said + '. That usually means a trade-off to think through, not a wrong answer.</li>';
     h += '</ul>';
     h += '<h3>What ' + esc(name) + ' means</h3><dl class="tool-facts">' +
       '<dt>Your role</dt><dd>' + esc(c.role) + '</dd>' +
