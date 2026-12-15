@@ -345,7 +345,7 @@
     var toControl = sorted.filter(function (x) { return x.v >= 4.5; }).slice(0, 2);
     var toSupport = sorted.slice().reverse().filter(function (x) { return x.v <= 2.5; }).slice(0, 2);
     h += '<h3>Why your marker sits here</h3><ul>';
-    h += '<li>Your ' + r.vals.length + ' answers average ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
+    h += '<li>Based on ' + r.vals.length + ' scored answers, your average is ' + r.score.toFixed(1) + ' on a scale where 1 is a private bank and 6 is a standalone RIA. That lands you closest to ' + esc(name) + '.</li>';
     if (toControl.length) h += '<li>Pulling you toward more control: ' + toControl.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
     if (toSupport.length) h += '<li>Keeping you close to the firm: ' + toSupport.map(function (x) { return 'on ' + x.q.topic + ', you chose ' + x.said; }).join('; and ') + '.</li>';
     var spread = sorted[0].v - sorted[sorted.length - 1].v;
