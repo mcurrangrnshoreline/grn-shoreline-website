@@ -102,10 +102,9 @@
     { id: 'platform', topic: 'platform and client experience',
       text: 'How much control do you want over the investment platform, technology and client experience?',
       opts: [
-        ["I'm happy with what my firm provides.", 1.5],
-        ['More choice, inside a strong platform.', 3.5],
-        ['I choose most of it, and someone helps run it.', 5],
-        ['I choose and run all of it.', 6]
+        ["I'd rather the firm decide.", 1.5],
+        ['I want a say.', 3.5],
+        ['I want full control.', 6]
       ] },
     { id: 'exit', topic: 'retiring or selling',
       text: 'When you think about retiring or selling, who should decide how and when?',
