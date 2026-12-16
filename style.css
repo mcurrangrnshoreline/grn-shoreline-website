@@ -948,7 +948,7 @@ h3.card-title,
 }
 .split-list .check {
   flex-shrink: 0;
-  color: var(--color-teal-2);
+  color: var(--color-teal);
   margin-top: 3px;
 }
 
@@ -1174,7 +1174,7 @@ h3.card-title,
   border-color: color-mix(in oklab, var(--color-teal) 30%, var(--color-border));
 }
 .fit-col--yes .mark {
-  color: var(--color-teal-2);
+  color: var(--color-teal);
 }
 .fit-col--no .mark {
   color: var(--color-text-faint);
@@ -1504,7 +1504,7 @@ h3.card-title,
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
   margin-bottom: var(--space-4);
   font-family: var(--font-body);
   font-weight: 700;
@@ -1556,7 +1556,7 @@ h3.card-title,
 }
 .footer-copy {
   font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ============ RESPONSIVE ============ */
