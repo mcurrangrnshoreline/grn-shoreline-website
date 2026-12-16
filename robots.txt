@@ -1,20 +1,26 @@
 # Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 User-agent: GPTBot
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /assets/grn-shoreline-foundational-principles.pdf
 
 Sitemap: https://grn-shoreline.com/sitemap.xml

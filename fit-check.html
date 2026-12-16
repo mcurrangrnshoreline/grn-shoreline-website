@@ -26,7 +26,7 @@
   "url": "https://grn-shoreline.com/fit-check.html",
   "name": "Fit Check",
   "description": "Answer a few confidential questions and we'll tell you honestly whether a conversation with GRN Shoreline makes sense. About 3 minutes, and we never ask about your clients by name.",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "isPartOf": {"@id": "https://grn-shoreline.com/#website"},
   "publisher": {"@id": "https://grn-shoreline.com/#organization"}
 }
@@ -68,7 +68,7 @@
       <div class="wrap">
         <p class="kicker kicker--on-dark"><span>Fit Check</span></p>
         <h1>Find out in 3 minutes whether a conversation makes sense.</h1>
-        <p class="subhead">It takes about 3 minutes. If a conversation makes sense, you'll go straight to Matt's calendar. If it doesn't yet, you'll leave with something useful.</p>
+        <p class="subhead">It takes about 3 minutes. If a conversation makes sense, you'll go straight to Matt's calendar. Either way, you'll leave with a preview of how we work with our clients.</p>
       </div>
     </section>
 
@@ -76,6 +76,29 @@
       <div class="wrap wrap--narrow">
         <div class="form-embed">
           <iframe data-tally-src="https://tally.so/embed/peLjxB?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="GRN Shoreline Fit Check"></iframe>
+        </div>
+        <div class="fit-results" id="fit-results" hidden>
+          <p class="kicker"><span>Thank you</span></p>
+          <h2>Thanks for your time. Here's how we work with our clients.</h2>
+          <p class="fit-results-lede">You just gave us an honest look at where you stand. Here's one back: the principles behind every recommendation we make, yours to keep whatever you decide.</p>
+          <div class="fit-results-grid">
+            <article class="fit-card">
+              <p class="fit-card-label">Your download</p>
+              <h3>Foundational Principles: how we help advisors decide what comes next</h3>
+              <ul class="fit-card-list">
+                <li>The ten things every recommendation weighs, from ownership and culture to transition risk</li>
+                <li>The ten steps every engagement follows, from discovery to arrival and launch</li>
+                <li>Why choosing a platform comes near the end, not the beginning</li>
+              </ul>
+              <a class="btn btn--primary" href="./assets/grn-shoreline-foundational-principles.pdf" download>Download the PDF (9 pages)</a>
+            </article>
+            <article class="fit-card" id="fit-results-calculator" hidden>
+              <p class="fit-card-label">For wirehouse advisors</p>
+              <h3>What would your book earn over ten years with supported independence?</h3>
+              <p>You told us you're at a wirehouse and weighing your options. The upfront check is the most visible number in any move. It is rarely the most consequential. Put in your own numbers and see ten years of cash, and what you own at the end, side by side.</p>
+              <a class="btn btn--secondary" href="./wirehouse-vs-independence.html">Run your numbers</a>
+            </article>
+          </div>
         </div>
         <noscript><p><a href="https://tally.so/r/peLjxB" target="_blank" rel="noopener noreferrer">Open the fit check in a new tab</a>.</p></noscript>
         <p class="form-note">Your answers go only to Matt Curran. The form runs on Tally, and our <a href="./privacy.html">privacy policy</a> explains how we handle what you share. Prefer to skip ahead? <a href="https://calendly.com/grnshoreline" target="_blank" rel="noopener noreferrer">Schedule a call</a>.</p>
@@ -139,6 +162,7 @@
   </footer>
 
   <script src="./app.js" defer></script>
+  <script src="./fit-results.js" defer></script>
   <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
 </body>
 </html>
