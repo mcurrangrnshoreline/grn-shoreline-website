@@ -1328,6 +1328,7 @@ h3.card-title,
   width: 120px;
   height: auto;
   border-radius: var(--radius-md);
+  border: 1px solid var(--color-teal-2);
   flex-shrink: 0;
 }
 .subscribe-banner h2 {
